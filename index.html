@@ -134,6 +134,7 @@ body[data-screen="work"]::before {
 }
 .glass-optics { position:absolute; width:0; height:0; pointer-events:none; }
 .room-hud,body[data-screen="work"] .room-hud {
+  z-index:12;
   padding:0;
   border:0;
   background:transparent;
@@ -218,6 +219,8 @@ option,optgroup { background:#26396b; color:#f1f6ff; }
   color:#e1f4ff;
 }
 #work-screen .node[aria-pressed="true"] .crest::after { border-color:#d1edff; }
+#work-screen .card-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#work-screen .card-actions .action { min-width:0; }
 #work-screen .action.up:not(:disabled) {
   background:rgba(255,255,255,.075);
   color:#f5fcff;
@@ -284,12 +287,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
     backdrop-filter:url("#glass-pane") blur(8px);
   }
 }
+/* Use a single native blur here so scrolling labels stay soft behind the dock,
+   including on browsers that cannot render the SVG backdrop lens. */
+body[data-screen="work"] .room-controls .sea-button,
+body[data-screen="work"] .room-controls .sea-button.primary {
+  background:rgba(15,21,38,.42);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+body[data-screen="work"] .room-controls .sea-button:hover,
+body[data-screen="work"] .room-controls .sea-button.primary[aria-pressed="true"] {
+  background:rgba(72,90,128,.48);
+}
 @media(max-width:600px) {
   body[data-screen]::before { background-position:center,center 56%; }
   .room-hud { bottom:max(16px,env(safe-area-inset-bottom)); }
 }
 @media(prefers-reduced-transparency:reduce) {
-  .room-controls .sea-button,.room-controls .sea-button.primary,#work-screen .atlas,#work-screen .skill-card,.dialog,.topbar #file-action {
+  .room-controls .sea-button,.room-controls .sea-button.primary,
+  body[data-screen="work"] .room-controls .sea-button,
+  body[data-screen="work"] .room-controls .sea-button.primary[aria-pressed="true"],
+  #work-screen .atlas,#work-screen .skill-card,.dialog,.topbar #file-action {
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
     background:#263f77;
