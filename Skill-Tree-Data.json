@@ -11,17 +11,9 @@
       "size": 2,
       "source": "Holistics · Cohort retention with SQL",
       "url": "https://www.holistics.io/blog/calculate-cohort-retention-analysis-with-sql/",
-      "scope": "วิธี GROUP BY ใช้คีย์ลูกค้า วันที่ซื้อ และยอดรวม ส่วนการจัดลำดับเหตุการณ์รายคนใช้ window function ได้",
+      "scope": "ใช้ SQL window functions หาเหตุการณ์แรกของลูกค้า จัดกลุ่มตามช่วงเวลา แล้วคำนวณ retention ของแต่ละ cohort",
       "icon": "chart",
       "routes": [
-        {
-          "label": "GROUP BY cohorts",
-          "groups": [
-            [
-              "F01"
-            ]
-          ]
-        },
         {
           "label": "Window calculations",
           "groups": [
@@ -33,16 +25,17 @@
       ],
       "level": 3,
       "parents": [
-        "F01",
         "D07"
       ],
-      "must": [],
+      "must": [
+        "D07"
+      ],
       "jobs": [
         "Data Analyst",
         "Product Analyst",
         "Analytics Engineer"
       ],
-      "description": "Group customers by their first purchase or signup date and compare retention across cohorts in SQL."
+      "description": "Use SQL window functions to identify each customer’s first event, then group customers and compare retention across cohorts."
     },
     {
       "id": "D02",
@@ -2020,9 +2013,6 @@
           "label": "Serve your own trained model",
           "groups": [
             [
-              "A01"
-            ],
-            [
               "S15"
             ],
             [
@@ -2046,7 +2036,6 @@
         "A03"
       ],
       "must": [
-        "A01",
         "S15",
         "F18"
       ],
@@ -2055,7 +2044,8 @@
         "Machine Learning Engineer",
         "Backend Developer"
       ],
-      "description": "Serve a model with FastAPI, package it in Docker and run it on AWS ECS."
+      "description": "Serve a model with FastAPI, package it in Docker and run it on AWS ECS.",
+      "mapRoute": 0
     },
     {
       "id": "S01",
@@ -3407,7 +3397,6 @@
             [
               "A01",
               "S03",
-              "S04",
               "S07",
               "S09",
               "S12",
@@ -3424,7 +3413,6 @@
         "S37",
         "A01",
         "S03",
-        "S04",
         "S07",
         "S09",
         "S12",
@@ -4583,7 +4571,8 @@
         "MLOps Engineer",
         "Data Scientist"
       ],
-      "description": "Train, evaluate and manage model jobs with SageMaker AI."
+      "description": "Train, evaluate and manage model jobs with SageMaker AI.",
+      "mapRoute": 1
     },
     {
       "id": "C08",
@@ -4867,7 +4856,8 @@
         "MLOps Engineer",
         "Data Scientist"
       ],
-      "description": "Train models using Azure Machine Learning studio, AutoML or code."
+      "description": "Train models using Azure Machine Learning studio, AutoML or code.",
+      "mapRoute": 1
     },
     {
       "id": "C15",
